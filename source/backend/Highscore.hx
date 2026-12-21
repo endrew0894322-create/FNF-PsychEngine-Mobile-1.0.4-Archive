@@ -11,7 +11,7 @@ class Highscore
 		var daSong:String = formatSong(song, diff);
 		setScore(daSong, 0);
 		setRating(daSong, 0);
-		substates.BestPlaySubState.remove(daSong);
+		substates.BestPlaySubState.deleteRecord(daSong);
 	}
 
 	public static function resetWeek(week:String, diff:Int = 0):Void
