@@ -43,7 +43,7 @@ class BestPlaySubState extends MusicBeatSubstate
 		FlxG.save.flush();
 	}
 
-	public static function remove(key:String)
+	public static function deleteRecord(key:String)
 	{
 		all().remove(key);
 		FlxG.save.flush();
