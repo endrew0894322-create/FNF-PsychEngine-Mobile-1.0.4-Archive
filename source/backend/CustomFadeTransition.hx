@@ -20,7 +20,7 @@ class CustomFadeTransition extends FlxSubState {
 	override function create()
 	{
 		cameras = [FlxG.cameras.list[FlxG.cameras.list.length-1]];
-		var width:Int = Std.int(FlxG.width / Math.max(camera.zoom, 0.001));
+		var width:Int = Std.int(FlxG.width / Math.max(camera.zoom, 0.001)) + 400; // sobra nas laterais
 		var height:Int = Std.int(FlxG.height / Math.max(camera.zoom, 0.001));
 		transGradient = FlxGradient.createGradientFlxSprite(1, height, (isTransIn ? [0x0, FlxColor.BLACK] : [FlxColor.BLACK, 0x0]));
 		transGradient.scale.x = width;
