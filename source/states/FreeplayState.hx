@@ -9,6 +9,7 @@ import objects.MusicPlayer;
 
 import options.GameplayChangersSubstate;
 import substates.ResetScoreSubState;
+import substates.BestPlaySubState;
 
 import flixel.math.FlxMath;
 import flixel.util.FlxDestroyUtil;
@@ -226,6 +227,7 @@ class FreeplayState extends MusicBeatState
 	var holdTime:Float = 0;
 
 	var stopMusicPlay:Bool = false;
+	var acceptTime:Float = -1;
 	override function update(elapsed:Float)
 	{
 		if(WeekData.weeksList.length < 1)
@@ -334,6 +336,34 @@ class FreeplayState extends MusicBeatState
 			}
 		}
 
+		// Toque rápido no A entra na música; segurar abre a tabela
+		var enterSong:Bool = false;
+		if (controls.ACCEPT && !player.playingMusic && !FlxG.keys.justPressed.SPACE)
+			acceptTime = 0;
+
+		if (acceptTime >= 0)
+		{
+			if (controls.pressed('accept'))
+			{
+				acceptTime += elapsed;
+				if (acceptTime >= 0.5)
+				{
+					acceptTime = -1;
+					persistentUpdate = false;
+					var key:String = Highscore.formatSong(songs[curSelected].songName, curDifficulty);
+					openSubState(new BestPlaySubState(key, songs[curSelected].songName));
+					removeTouchPad();
+					super.update(elapsed);
+					return;
+				}
+			}
+			else
+			{
+				acceptTime = -1;
+				enterSong = true;
+			}
+		}
+
 		if((FlxG.keys.justPressed.CONTROL || touchPad.buttonC.justPressed) && !player.playingMusic)
 		{
 			persistentUpdate = false;
@@ -415,7 +445,7 @@ class FreeplayState extends MusicBeatState
 				player.pauseOrResume(!player.playing);
 			}
 		}
-		else if (controls.ACCEPT && !player.playingMusic)
+		else if (enterSong && !player.playingMusic)
 		{
 			persistentUpdate = false;
 			var songLowercase:String = Paths.formatToSongPath(songs[curSelected].songName);
